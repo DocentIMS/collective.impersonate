@@ -158,13 +158,13 @@ class ImpersonateReturn(BrowserView):
 
     def __call__(self):
         request = self.request
-        url = self.context.absolute_url()
         userid = impersonator_id(request, self.context)
         forget_impersonator(request, self.context)
         if userid:
             _session(self.context)._setupSession(userid, request.response)
-            url += "/@@impersonate"
-        request.response.redirect(url)
+        # The site's front page either way, not the Impersonate form: the
+        # admin came back to use the site, not to pick somebody else.
+        request.response.redirect(self.context.absolute_url())
 
 
 class ImpersonatingViewlet(ViewletBase):

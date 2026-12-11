@@ -22,6 +22,10 @@ Changelog
 - DocentIMS fork: impersonating now needs a POST with a CSRF token.
   [DocentIMS]
 
+- DocentIMS fork: "Return to <admin>" lands on the site's front page as the
+  admin, not on the Impersonate form.
+  [DocentIMS]
+
 
 3.0.0 (2026-08-25)
 ------------------
