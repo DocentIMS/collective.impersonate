@@ -80,6 +80,10 @@ def forget_impersonator_on_logout(event):
     forget_impersonator(request, api.portal.get())
 
 
+# Machine accounts: nobody to see the site as, so they are not listed.
+SERVICE_ACCOUNTS = ("docent-api",)
+
+
 class Impersonate(BrowserView):
     """@@impersonate view."""
 
@@ -131,9 +135,16 @@ class Impersonate(BrowserView):
         )
 
     def users(self):
-        """List all users on this site."""
+        """List the users to pick from.
+
+        Not the admin doing the picking, who is that user already, and not
+        the machine accounts.
+        """
+        me = api.user.get_current().getId()
         results = []
         for user in api.user.get_users():
+            if user.id == me or user.id in SERVICE_ACCOUNTS:
+                continue
             results.append(
                 {"username": user.id, "fullname": user.getProperty("fullname")}
             )
