@@ -4,6 +4,11 @@ Changelog
 3.0.1 (unreleased)
 ------------------
 
+- DocentIMS fork: the form is headed "Impersonate", not with the site's name
+  and its "by admin, last modified" line, and the list leaves out yourself
+  and the ``docent-api`` machine account.
+  [DocentIMS]
+
 - DocentIMS fork: the form is narrower, has a Search box that narrows the
   user list as you type, and a radio button per user to pick who to
   impersonate.

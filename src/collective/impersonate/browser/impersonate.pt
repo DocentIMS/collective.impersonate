@@ -5,6 +5,15 @@
       metal:use-macro="context/@@main_template/macros/master"
 >
 
+  <!-- The page's own heading. Without it the page took the heading of
+       where it was opened: the site's name, with the site's byline
+       ("by admin, last modified") under it. -->
+  <metal:title fill-slot="content-title"
+               i18n:domain="collective.impersonate"
+  >
+    <h1 i18n:translate="heading_impersonate">Impersonate</h1>
+  </metal:title>
+
   <metal:block fill-slot="content-core"
                tal:define="
                  portal_state context/@@plone_portal_state;
@@ -26,6 +35,8 @@
       .impersonate-form th.impersonate-pick { width: 2.5rem; text-align: center; }
       .impersonate-form tr.impersonate-user { cursor: pointer; }
       .impersonate-form .impersonate-none { display: none; padding: .75rem 0; }
+      /* The byline under the heading is the site's own, not this page's. */
+      body.template-impersonate #section-byline { display: none; }
     </style>
 
     <h5 i18n:translate="impersonate_warning">This is an admin-only form for impersonating other users. Please use it wisely.</h5>
